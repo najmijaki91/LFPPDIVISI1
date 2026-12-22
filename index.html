@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Score Tournament</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* BAGAN KNOCKOUT (GAMBAR) */
+    .bagan-image-wrap {
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: clamp(8px, 2vw, 16px);
+      box-shadow: 0 12px 36px rgba(0,0,0,.23);
+      margin-bottom: 22px;
+    }
+
+    .bagan-image-wrap a {
+      display: block;
+    }
+
+    .bagan-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Tournament System</p>
+      <h1>Live Score</h1>
+      <p class="subtitle">Data otomatis dari Google Spreadsheet menggunakan Apps Script JSON.</p>
+    </div>
+    <button id="refreshBtn" class="refresh">Refresh Data</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="live">Live Score</button>
+    <button class="tab-btn" data-tab="klasemen">Klasemen</button>
+    <button class="tab-btn" data-tab="topscore">Top Score</button>
+    <button class="tab-btn" data-tab="bagan">Bagan Knockout</button>
+  </nav>
+
+  <main>
+    <section id="live" class="tab-content active">
+      <div class="section-title">
+        <h2>Live Score</h2>
+        <span id="lastUpdated">Memuat data...</span>
+      </div>
+
+      <div class="week-slider">
+        <button id="prevWeekBtn" class="week-nav" type="button">‹</button>
+        <div class="week-center">
+          <div id="weekLabel" class="week-label">HARI -</div>
+          <div id="weekMeta" class="week-meta">Memuat pertandingan...</div>
+          <div id="weekDots" class="week-dots"></div>
+        </div>
+        <button id="nextWeekBtn" class="week-nav" type="button">›</button>
+      </div>
+
+      <div class="filters">
+        <select id="categoryFilter">
+          <option value="">Semua Kategori</option>
+          <option value="SD">SD</option>
+          <option value="SMP">SMP</option>
+          <option value="SMA">SMA</option>
+        </select>
+        <input id="searchInput" type="text" placeholder="Cari nama tim..." />
+      </div>
+
+      <div id="liveScoreContainer" class="scoreboard-list"></div>
+    </section>
+
+    <section id="klasemen" class="tab-content">
+      <div class="section-title">
+        <h2>Klasemen</h2>
+        <span>Otomatis dari pertandingan status selesai / full time</span>
+      </div>
+      <div id="standingsContainer" class="standings-list"></div>
+    </section>
+
+    <section id="topscore" class="tab-content">
+      <div class="section-title">
+        <h2>Top Score</h2>
+        <span>Otomatis dari kolom goal pada Sheet MATCH</span>
+      </div>
+      <div id="topScoreContainer" class="topscore-grid"></div>
+    </section>
+
+    <section id="bagan" class="tab-content">
+      <div class="section-title">
+        <h2>Bagan Knockout</h2>
+        <span>Klik gambar untuk memperbesar</span>
+      </div>
+
+      <div class="bagan-image-wrap">
+        <a href="assets/bagan/knockout.jpg" target="_blank" rel="noopener">
+          <img src="satu.png" alt="Bagan Knockout"
+            onerror="this.style.display='none';document.getElementById('baganEmpty').style.display='block'" />
+        </a>
+        <div id="baganEmpty" class="empty" style="display:none">Bagan belum tersedia.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
